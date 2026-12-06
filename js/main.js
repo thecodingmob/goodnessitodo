@@ -52,25 +52,25 @@ var projects={
     color:'var(--pink)',tag:'Agency site',title:'BrandME',
     text:['A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.',
           'Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration.'],
-    tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'#'
+    tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'https://brandme.com.ng'
   },
   edurocks:{
     color:'var(--green)',tag:'Learning platform',title:'Edurocks',
     text:['An online learning platform built for young Nigerians, making quality learning easier to reach on any device.',
           'Replace this paragraph with what you built, the problem it solves and your role.'],
-    tools:['HTML','CSS','JavaScript'],link:'#'
+    tools:['HTML','CSS','JavaScript'],link:'https://edurocks.vercel.app'
   },
   tonias:{
     color:'var(--yellow)',tag:'Beauty portfolio',title:'Tonia’s Luxe',
     text:['A portfolio website for a hair, nail and cluster lash technician, showing her work and making it simple for clients to get in touch.',
           'Replace this paragraph with the results, such as bookings or enquiries, and any features you added.'],
-    tools:['HTML','CSS','JavaScript'],link:'#'
+    tools:['HTML','CSS','JavaScript'],link:'https://tonialuxe.vercel.app'
   },
   aurora:{
     color:'var(--blue)',tag:'Blog platform',title:'Aurora',
     text:['A blog writing platform for creating and publishing posts.',
           'Replace this paragraph with how it works, who it is for and what you learned building it.'],
-    tools:['React','Python'],link:'#'
+    tools:['React','Python'],link:''
   }
 };
 
@@ -87,7 +87,9 @@ function openProject(id,btn){
   p.text.forEach(function(t){var el=document.createElement('p');el.textContent=t;text.appendChild(el)});
   var list=document.getElementById('m-list');list.innerHTML='';
   p.tools.forEach(function(t){var li=document.createElement('li');li.textContent=t;list.appendChild(li)});
-  document.getElementById('m-link').href=p.link;
+  var visit=document.getElementById('m-link');
+  if(p.link){visit.href=p.link;visit.target='_blank';visit.rel='noopener noreferrer';visit.style.display=''}
+  else{visit.style.display='none'} /* no live site yet: hide the button */
   modal.showModal();
   document.body.style.overflow='hidden';
 }
