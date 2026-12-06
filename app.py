@@ -4,8 +4,8 @@
 - POST /api/contact  : validates and saves a message, optionally emails you
 - GET  /admin        : password-protected inbox of saved messages
 
-Only the site files are served. This folder (app.py, .env, messages.db)
-is never exposed.
+Only the site files are served. The code and database files
+are never exposed.
 """
 import os
 import re
@@ -23,7 +23,7 @@ from flask import (Flask, Response, abort, jsonify, render_template_string,
                    request, send_from_directory)
 
 BASE = Path(__file__).resolve().parent
-SITE = BASE.parent
+SITE = BASE
 DB_PATH = os.environ.get("DB_PATH", str(BASE / "messages.db"))
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "").rstrip("/")
 TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1"
