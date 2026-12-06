@@ -1,0 +1,22 @@
+# Copy these into your host's "environment variables" settings.
+# Everything is optional except ADMIN_PASSWORD if you want the inbox page.
+
+# Store messages in a PostgreSQL database (e.g. one created on Pxxl).
+# Leave this out to use a local SQLite file instead.
+# DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
+
+# Password for the /admin inbox page (leave out to switch the page off)
+ADMIN_PASSWORD=choose-a-long-password
+
+# Email me a copy of every message (Gmail example: use an App Password, not your real password)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=you@gmail.com
+SMTP_PASSWORD=your-app-password
+NOTIFY_EMAIL=you@gmail.com
+
+# Only needed if the website is hosted somewhere else than this backend
+# ALLOWED_ORIGIN=https://yourname.netlify.app
+
+# Set to 1 on hosts that sit behind a proxy (Render, Railway) so rate limits use the real visitor IP
+# TRUST_PROXY=1

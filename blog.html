@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog | Goodness Itodo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Goodness Itodo, home">GI</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Work</a></li>
+        <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero blog-hero">
+    <div class="wrap">
+      <h1>The <span class="tag">blog.</span></h1>
+      <p class="lead">Notes on building websites, learning on a mobile-first setup, and growing BrandME.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter posts by topic">
+        <button class="filter" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-cat="Web dev" aria-pressed="false">Web dev</button>
+        <button class="filter" type="button" data-cat="Business" aria-pressed="false">Business</button>
+        <button class="filter" type="button" data-cat="Learning" aria-pressed="false">Learning</button>
+      </div>
+
+      <!-- Sample posts. Replace titles, dates, summaries and links with your own. -->
+      <div class="posts" id="posts">
+        <article class="card post featured" data-cat="Learning">
+          <div class="top" style="background:var(--yellow)"><span>Learning</span><span>Dec 2026 &middot; 5 min read</span></div>
+          <div class="body">
+            <h2>How I build websites without a laptop</h2>
+            <p>My tools, my workflow, and the habits that keep me shipping from a phone with limited internet.</p>
+          </div>
+          <div class="foot"><a class="btn" href="#">Read post</a></div>
+        </article>
+
+        <article class="card post" data-cat="Business">
+          <div class="top" style="background:var(--pink)"><span>Business</span><span>Nov 2026 &middot; 4 min read</span></div>
+          <div class="body">
+            <h2>How to deliver a website in 7 days</h2>
+            <p>The process behind BrandME’s fast turnaround, and what clients need to prepare.</p>
+          </div>
+          <div class="foot"><a class="btn" href="#">Read post</a></div>
+        </article>
+
+        <article class="card post" data-cat="Web dev">
+          <div class="top" style="background:var(--green)"><span>Web dev</span><span>Nov 2026 &middot; 6 min read</span></div>
+          <div class="body">
+            <h2>Build a WhatsApp quote form</h2>
+            <p>A simple way to turn a website form into a WhatsApp message your customers can send in seconds.</p>
+          </div>
+          <div class="foot"><a class="btn" href="#">Read post</a></div>
+        </article>
+
+        <article class="card post" data-cat="Web dev">
+          <div class="top" style="background:var(--blue)"><span>Web dev</span><span>Oct 2026 &middot; 5 min read</span></div>
+          <div class="body">
+            <h2>Adding Meta and TikTok pixels</h2>
+            <p>What the pixels do, where they go in your code, and how to check they work.</p>
+          </div>
+          <div class="foot"><a class="btn" href="#">Read post</a></div>
+        </article>
+
+        <article class="card post" data-cat="Learning">
+          <div class="top" style="background:var(--pink)"><span>Learning</span><span>Oct 2026 &middot; 3 min read</span></div>
+          <div class="body">
+            <h2>What I’m learning next</h2>
+            <p>Machine learning, AI, product design and UI/UX, and why I’m adding them to my web work.</p>
+          </div>
+          <div class="foot"><a class="btn" href="#">Read post</a></div>
+        </article>
+      </div>
+      <p id="empty" hidden>No posts in this topic yet.</p>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="wrap">
+      <h2>Get new posts</h2>
+      <p>I publish on Substack. Subscribe to get each post in your inbox.</p>
+      <a class="btn" href="#">Subscribe on Substack</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a class="chip" href="index.html">Home</a></li>
+      <li><a class="chip" href="#">LinkedIn</a></li>
+      <li><a class="chip" href="#">Substack</a></li>
+      <li><a class="chip" href="#">TikTok</a></li>
+      <li><a class="chip" href="#">GitHub</a></li>
+    </ul>
+    <small>&copy; 2026 Goodness Itodo. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+var filters=document.querySelectorAll('.filter');
+var posts=document.querySelectorAll('.post');
+var empty=document.getElementById('empty');
+
+filters.forEach(function(f){
+  f.addEventListener('click',function(){
+    var cat=f.dataset.cat,shown=0;
+    filters.forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false')});
+    posts.forEach(function(p){
+      var match=cat==='all'||p.dataset.cat===cat;
+      p.hidden=!match;
+      if(match)shown++;
+    });
+    empty.hidden=shown>0;
+  });
+});
+</script>
+</body>
+</html>
