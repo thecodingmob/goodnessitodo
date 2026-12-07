@@ -55,22 +55,21 @@ var projects={
     tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'https://brandme.com.ng'
   },
   edurocks:{
-    color:'var(--green)',tag:'Learning platform',title:'Edurocks',
-    text:['An online learning platform built for young Nigerians, making quality learning easier to reach on any device.',
-          'Replace this paragraph with what you built, the problem it solves and your role.'],
+    color:'var(--green)',tag:'In progress',title:'Edurocks',
+    text:['A learning platform for anyone who wants to start in tech, and for people already in tech who want to refine their knowledge.',
+          'This is an early MVP built with HTML, CSS and JavaScript, with no sign-in yet. It is still in progress.'],
     tools:['HTML','CSS','JavaScript'],link:'https://edurocks.vercel.app'
   },
   tonias:{
-    color:'var(--yellow)',tag:'Beauty portfolio',title:'Tonia’s Luxe',
-    text:['A portfolio website for a hair, nail and cluster lash technician, showing her work and making it simple for clients to get in touch.',
-          'Replace this paragraph with the results, such as bookings or enquiries, and any features you added.'],
+    color:'var(--yellow)',tag:'Nail tech portfolio',title:'Tonia’s Luxe',
+    text:['A portfolio website for Anthonia, the nail tech who runs Tonia’s Luxe.',
+          'Built with HTML, CSS and JavaScript. Finished.'],
     tools:['HTML','CSS','JavaScript'],link:'https://tonialuxe.vercel.app'
   },
   aurora:{
-    color:'var(--blue)',tag:'Blog platform',title:'Aurora',
-    text:['A blog writing platform for creating and publishing posts.',
-          'Replace this paragraph with how it works, who it is for and what you learned building it.'],
-    tools:['React','Python'],link:''
+    color:'var(--blue)',tag:'Not started',title:'Aurora',
+    text:['A blog writing platform. I haven’t started building it yet.'],
+    tools:[],link:''
   }
 };
 
@@ -86,6 +85,7 @@ function openProject(id,btn){
   var text=document.getElementById('m-text');text.innerHTML='';
   p.text.forEach(function(t){var el=document.createElement('p');el.textContent=t;text.appendChild(el)});
   var list=document.getElementById('m-list');list.innerHTML='';
+  list.style.display=p.tools.length?'':'none';
   p.tools.forEach(function(t){var li=document.createElement('li');li.textContent=t;list.appendChild(li)});
   var visit=document.getElementById('m-link');
   if(p.link){visit.href=p.link;visit.target='_blank';visit.rel='noopener noreferrer';visit.style.display=''}
