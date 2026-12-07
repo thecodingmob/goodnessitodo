@@ -22,6 +22,109 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://goodnessitodo.vercel.app/#website",
+      "url": "https://goodnessitodo.vercel.app/",
+      "name": "Goodness Itodo",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://goodnessitodo.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://goodnessitodo.vercel.app/#person",
+      "name": "Goodness Itodo",
+      "jobTitle": "Web Developer",
+      "url": "https://goodnessitodo.vercel.app/",
+      "image": "https://goodnessitodo.vercel.app/img/profile_icon.jpg",
+      "email": "mailto:itodogoodness01@gmail.com",
+      "description": "Frontend web developer building fast, mobile-friendly websites for small businesses. Founder of BrandME.",
+      "knowsAbout": [
+        "Web development",
+        "Frontend development",
+        "Responsive web design"
+      ],
+      "worksFor": {
+        "@id": "https://goodnessitodo.vercel.app/#brandme"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/goodness-itodo-968410326",
+        "https://goodnessitodo.substack.com",
+        "https://www.tiktok.com/@codewithgoody",
+        "https://github.com/thecodingmob",
+        "https://x.com/thecodingmob"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://goodnessitodo.vercel.app/#brandme",
+      "name": "BrandME",
+      "url": "https://brandme.com.ng",
+      "description": "A done-for-you web design and development service that delivers professional websites to small businesses and SMEs in 7 days or less.",
+      "founder": {
+        "@id": "https://goodnessitodo.vercel.app/#person"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "itodogoodness01@gmail.com",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projects by Goodness Itodo",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "BrandME",
+            "url": "https://brandme.com.ng",
+            "description": "A website creation agency built for small businesses and brands.",
+            "creator": {
+              "@id": "https://goodnessitodo.vercel.app/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Edurocks",
+            "url": "https://edurocks.vercel.app",
+            "description": "A learning platform for anyone starting in tech or refining their knowledge. Early MVP, in progress.",
+            "creator": {
+              "@id": "https://goodnessitodo.vercel.app/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Tonia’s Luxe",
+            "url": "https://tonialuxe.vercel.app",
+            "description": "A portfolio website for Anthonia, a nail tech who runs Tonia’s Luxe.",
+            "creator": {
+              "@id": "https://goodnessitodo.vercel.app/#person"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -133,6 +236,10 @@
       <h2 class="y">Let’s have a conversation</h2>
       <div class="card contact-card">
         <p>I’m interested in connecting with as many like-minded people as possible. Send me a quick message with the form below, or reach out on any social platform.</p>
+        <address class="reach">
+          <span><strong>Email:</strong> <a href="mailto:itodogoodness01@gmail.com">itodogoodness01@gmail.com</a></span>
+          <span><strong>Elsewhere:</strong> <a href="https://www.linkedin.com/in/goodness-itodo-968410326" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="https://goodnessitodo.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> &middot; <a href="https://www.tiktok.com/@codewithgoody" target="_blank" rel="noopener noreferrer">TikTok</a> &middot; <a href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://x.com/thecodingmob" target="_blank" rel="noopener noreferrer">X</a></span>
+        </address>
         <form id="form" action="/api/contact" method="post" novalidate>
           <div class="row">
             <div>
@@ -157,6 +264,7 @@
       <li><a class="chip" href="https://www.tiktok.com/@codewithgoody" target="_blank" rel="noopener noreferrer">TikTok</a></li>
       <li><a class="chip" href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       <li><a class="chip" href="https://x.com/thecodingmob" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a class="chip" href="mailto:itodogoodness01@gmail.com">Email</a></li>
     </ul>
     <small>&copy; 2026 Goodness Itodo. All rights reserved.</small>
   </div>

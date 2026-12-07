@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Deployed My Portfolio From My Phone. Here Is What Broke First. | Goodness Itodo</title>
+<meta name="description" content="How a mobile-first developer got a portfolio and its contact form backend live, and the deployment errors that taught me the most.">
+<meta name="theme-color" content="#FFD23F">
+<link rel="canonical" href="https://goodnessitodo.vercel.app/blog/deploying-from-my-phone.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Goodness Itodo">
+<meta property="og:title" content="I Deployed My Portfolio From My Phone. Here Is What Broke First.">
+<meta property="og:description" content="How a mobile-first developer got a portfolio and its contact form backend live, and the deployment errors that taught me the most.">
+<meta property="og:url" content="https://goodnessitodo.vercel.app/blog/deploying-from-my-phone.html">
+<meta property="og:image" content="https://goodnessitodo.vercel.app/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Goodness Itodo, web developer. Websites in 7 days or less.">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="https://goodnessitodo.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@thecodingmob">
+<link rel="icon" href="../img/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "I Deployed My Portfolio From My Phone. Here Is What Broke First.",
+  "description": "How a mobile-first developer got a portfolio and its contact form backend live, and the deployment errors that taught me the most.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "image": "https://goodnessitodo.vercel.app/img/og-image.png",
+  "mainEntityOfPage": "https://goodnessitodo.vercel.app/blog/deploying-from-my-phone.html",
+  "author": {
+    "@type": "Person",
+    "name": "Goodness Itodo",
+    "url": "https://goodnessitodo.vercel.app/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Goodness Itodo",
+    "url": "https://goodnessitodo.vercel.app/"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Goodness Itodo, home">GI</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Work</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="article-head">
+    <div class="wrap">
+      <p class="crumb"><a href="../blog.html">&larr; All posts</a></p>
+      <h1>I Deployed My Portfolio From My Phone. Here Is What Broke First.</h1>
+      <p class="meta">By <a href="../index.html">Goodness Itodo</a> &middot; <time datetime="2026-12-07">7 December 2026</time> &middot; 3 min read</p>
+    </div>
+  </section>
+
+  <section class="article-body">
+    <div class="wrap">
+      <article class="card prose">
+        <p>I work on a mobile-first setup, which means most of what I build, I build on a phone. This week I wanted my portfolio to do one more thing: send me the messages people type into its contact form. A plain HTML page can’t do that on its own, so the site needed a small backend. Getting that backend online took four attempts. Here is what failed, and what each failure taught me.</p>
+
+        <h2>What I was deploying</h2>
+        <p>The portfolio is plain HTML, CSS and JavaScript. The contact form sends its message to a small Python function that checks the input, blocks spam with a hidden trap field, and delivers the message to me by email. I wanted it live on a free host, deployed from my phone.</p>
+
+        <h2>Attempt 1: a zip upload that got blocked</h2>
+        <p>Pxxl Drop lets you upload a zip from your device. My first upload failed straight away with this message: <em>upload contains a blocked secret-like file: server/.env.example</em>. The file was only a template with no real passwords in it, but the platform scans file names, and anything that looks like a secrets file is refused. I renamed the template and uploaded again.</p>
+        <p><strong>Lesson:</strong> a file name alone can get an upload rejected. Keep real secrets out of your project entirely, and give template files a plain name.</p>
+
+        <h2>Attempt 2: the site loaded, the form did not</h2>
+        <p>The second upload deployed and my pages opened. But sending a message returned “route not found”. The platform had treated my project as a static site, so the Python backend never started. The page looked fine because pages are just files, which made the failure easy to miss.</p>
+        <p><strong>Lesson:</strong> a deployed page does not mean a deployed backend. Test the form, not just the page.</p>
+
+        <h2>Attempt 3: deploying from GitHub</h2>
+        <p>Next I pushed the project to GitHub and deployed from there. This time the build log told me exactly what the platform understood about my project:</p>
+        <pre><code>Detected flask (python) with pip, Python 3.12
+Packaging image: shipping server; left out 3 other repository folders
+python: can't open file '/workspace/app/server/main.py'</code></pre>
+        <p>It had found my requirements file inside the server folder, decided that folder was the whole app, shipped only that, and then went looking for a main.py that did not exist. I moved everything to the top level of the repository and added a main.py. The next deployment failed with a different error, “could not prepare the build environment”, which was a problem on the host’s side. Retrying did not fix it.</p>
+        <p><strong>Lesson:</strong> automatic detection follows your files. Put the app where the host expects it, and read the build log line by line, because it tells you what the platform is doing.</p>
+
+        <h2>Attempt 4: Vercel</h2>
+        <p>Vercel serves static files directly and runs a Python function from an <code>api</code> folder, so my pages and my backend fit together without extra configuration. One difference mattered: its functions have no permanent disk, so I could not keep messages in a database file. Instead, every valid message is emailed to me using a Gmail App Password, which lives in the host’s environment variables and never in the code.</p>
+        <p>I also made a mistake along the way. My unzip command created a folder with a different name than I expected, the copy step failed, and I pushed anyway. The result was a repository that was only half updated. The fix was simple, but I only found it because I stopped and read what the terminal had printed.</p>
+
+        <h2>What I would tell someone doing this on a phone</h2>
+        <ul>
+          <li>Read the build log from top to bottom before changing anything.</li>
+          <li>Test the form itself after every deploy, not just the page.</li>
+          <li>Keep passwords in environment variables, never in files.</li>
+          <li>Choose a host by how it handles data. Some keep files between deploys and some do not.</li>
+          <li>Check what each command printed before you push.</li>
+        </ul>
+
+        <p>If you need a fast, mobile-friendly website for your business, take a look at <a href="https://brandme.com.ng" target="_blank" rel="noopener noreferrer">BrandME</a>, or <a href="../index.html#contact">send me a message</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a class="chip" href="../index.html">Home</a></li>
+      <li><a class="chip" href="../blog.html">Blog</a></li>
+      <li><a class="chip" href="mailto:itodogoodness01@gmail.com">Email</a></li>
+      <li><a class="chip" href="https://www.linkedin.com/in/goodness-itodo-968410326" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class="chip" href="https://goodnessitodo.substack.com" target="_blank" rel="noopener noreferrer">Substack</a></li>
+      <li><a class="chip" href="https://www.tiktok.com/@codewithgoody" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      <li><a class="chip" href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="chip" href="https://x.com/thecodingmob" target="_blank" rel="noopener noreferrer">X</a></li>
+    </ul>
+    <small>&copy; 2026 Goodness Itodo. All rights reserved.</small>
+  </div>
+</footer>
+</body>
+</html>
