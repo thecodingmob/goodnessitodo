@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://goodnessitodo.vercel.app/sitemap.xml
