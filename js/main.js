@@ -55,19 +55,19 @@ var projects={
     tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'https://brandme.com.ng'
   },
   edurocks:{
-    color:'var(--green)',tag:'In progress',title:'Edurocks',
+    color:'var(--yellow)',tag:'In progress',title:'Edurocks',
     text:['A learning platform for anyone who wants to start in tech, and for people already in tech who want to refine their knowledge.',
           'This is an early MVP built with HTML, CSS and JavaScript, with no sign-in yet. It is still in progress.'],
     tools:['HTML','CSS','JavaScript'],link:'https://edurocks.vercel.app'
   },
   tonias:{
-    color:'var(--yellow)',tag:'Nail tech portfolio',title:'Tonia’s Luxe',
+    color:'var(--pink)',tag:'Nail tech portfolio',title:'Tonia’s Luxe',
     text:['A portfolio website for Anthonia, the nail tech who runs Tonia’s Luxe.',
           'Built with HTML, CSS and JavaScript. Finished.'],
     tools:['HTML','CSS','JavaScript'],link:'https://tonialuxe.vercel.app'
   },
   aurora:{
-    color:'var(--blue)',tag:'Not started',title:'Aurora',
+    color:'var(--yellow)',tag:'Not started',title:'Aurora',
     text:['A blog writing platform. I haven’t started building it yet.'],
     tools:[],link:''
   }
