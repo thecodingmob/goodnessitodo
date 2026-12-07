@@ -108,18 +108,47 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     addAnimation();
 }
 
-function addAnimation(){
-    scrollers.forEach((scroller) => {
-        scroller.setAttribute("data-animated", true);
-        
-        const scrollerInner = scroller.querySelector(".scroller__inner");
-        const scrollerContent = Array.from(scrollerInner.children);
-        
-        scrollerContent.forEach((item) => {
-            const duplicatedItem = item.cloneNode(true);
-            duplicatedItem.setAttribute("aria-hidden", true);
-            scrollerInner.appendChild(duplicatedItem);
-        })
-    });
+function buildScroller(scroller){
+    const inner = scroller.querySelector(".scroller__inner");
+
+    /* remove copies from an earlier run (after a resize) */
+    inner.querySelectorAll("[data-clone]").forEach((el) => el.remove());
+    scroller.setAttribute("data-animated", "true");
+
+    const originals = Array.from(inner.children);
+    const gap = parseFloat(getComputedStyle(inner).columnGap) || 16;
+    const setWidth = inner.scrollWidth + gap; /* one full set of tags, including its trailing gap */
+
+    /* each half of the track must be wider than the screen, so no gap ever shows on wide displays */
+    const perHalf = Math.max(1, Math.ceil((scroller.clientWidth + gap) / setWidth));
+    const copies = perHalf * 2 - 1;
+
+    for(let n = 0; n < copies; n++){
+        originals.forEach((item) => {
+            const copy = item.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            copy.setAttribute("data-clone", "");
+            inner.appendChild(copy);
+        });
+    }
+
+    /* same speed on every screen size: about 90px per second */
+    inner.style.animationDuration = (perHalf * setWidth / 90) + "s";
 }
 
+function addAnimation(){
+    scrollers.forEach(buildScroller);
+
+    /* rebuild when the screen width changes (rotating a phone, resizing a window) */
+    let lastWidth = window.innerWidth;
+    let timer;
+    window.addEventListener("resize", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if(window.innerWidth !== lastWidth){
+                lastWidth = window.innerWidth;
+                scrollers.forEach(buildScroller);
+            }
+        }, 200);
+    });
+}

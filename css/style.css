@@ -142,12 +142,14 @@ h1 .role{display:inline-block;margin-top:14px;background:var(--blue);color:#000;
 
 .scroller{
     background:var(--ink);
-    max-width: 400px;
+    width:100%;
 }
 .scroller__inner{
     display:flex;
     flex-wrap: wrap;
     gap:1rem;
+    margin:0;
+    padding:1rem;
   }
 
 .scroller[data-animated="true"]{
@@ -157,7 +159,8 @@ h1 .role{display:inline-block;margin-top:14px;background:var(--blue);color:#000;
 .scroller[data-animated="true"] .scroller__inner{
     width: max-content;
     flex-wrap: nowrap;
-    animation: scroll 10s linear infinite;
+    padding-inline:0; /* keeps the loop maths exact */
+    animation: scroll 10s linear infinite; /* the real duration is set in main.js */
 }
 
 @keyframes scroll {
