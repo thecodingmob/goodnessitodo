@@ -143,7 +143,8 @@
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
       <div class="id">
         <div class="avatar">GI<img src="img/profile_icon.jpg" alt="Goodness Itodo" onerror="this.remove()"></div>
         <div class="sticker">Studying</div>
@@ -154,6 +155,11 @@
         <a class="btn" href="#contact">Hire me</a>
         <a class="btn alt" href="#projects">View work</a>
         <a class="btn pink" href="blog.html">My blog</a>
+      </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-card"><img src="img/profile_icon.jpg" alt="Goodness Itodo" width="1080" height="1080" onerror="this.remove()"></div>
+        <div class="photo-badge">Founder of BrandME</div>
       </div>
     </div>
   </section>
@@ -176,7 +182,7 @@
 
   <section id="stack">
     <div class="wrap">
-      <h2 class="g">Stack</h2>
+      <h2 class="p">Stack</h2>
       <div class="stack">
         <div class="card tech">HTML<small>Structure</small></div>
         <div class="card tech">CSS<small>Style</small></div>
@@ -189,7 +195,7 @@
 
   <section id="projects">
     <div class="wrap">
-      <h2 class="b">Projects</h2>
+      <h2 class="p">Projects</h2>
       <div class="projects">
         <article class="card proj">
           <div class="top" style="background:var(--pink)"><b>B</b><span>Agency site</span></div>
@@ -197,17 +203,17 @@
           <div class="foot"><button type="button" class="btn" data-project="brandme">View project</button></div>
         </article>
         <article class="card proj">
-          <div class="top" style="background:var(--green)"><b>E</b><span>In progress</span></div>
+          <div class="top" style="background:var(--yellow)"><b>E</b><span>In progress</span></div>
           <div class="body"><h3>Edurocks</h3><p>A learning platform for anyone starting in tech or sharpening their skills.</p></div>
           <div class="foot"><button type="button" class="btn" data-project="edurocks">View project</button></div>
         </article>
         <article class="card proj">
-          <div class="top" style="background:var(--yellow)"><b>T</b><span>Nail tech portfolio</span></div>
+          <div class="top" style="background:var(--pink)"><b>T</b><span>Nail tech portfolio</span></div>
           <div class="body"><h3>Tonia’s Luxe</h3><p>A portfolio website for a nail tech.</p></div>
           <div class="foot"><button type="button" class="btn" data-project="tonias">View project</button></div>
         </article>
         <article class="card proj">
-          <div class="top" style="background:var(--blue)"><b>A</b><span>Not started</span></div>
+          <div class="top" style="background:var(--yellow)"><b>A</b><span>Not started</span></div>
           <div class="body"><h3>Aurora</h3><p>A blog writing platform. Not started yet.</p></div>
           <div class="foot"><button type="button" class="btn" data-project="aurora">View project</button></div>
         </article>
@@ -233,7 +239,7 @@
 
   <section id="contact">
     <div class="wrap">
-      <h2 class="y">Let’s have a conversation</h2>
+      <h2 class="p">Let’s have a conversation</h2>
       <div class="card contact-card">
         <p>I’m interested in connecting with as many like-minded people as possible. Send me a quick message with the form below, or reach out on any social platform.</p>
         <address class="reach">
@@ -248,7 +254,7 @@
           </div>
           <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
           <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <div><button class="btn green" type="submit">Send message</button></div>
+          <div><button class="btn" type="submit">Send message</button></div>
           <p id="status" role="status"></p>
         </form>
       </div>
@@ -280,7 +286,7 @@
       <h3 id="m-title"></h3>
       <div id="m-text"></div>
       <ul class="m-list" id="m-list"></ul>
-      <a class="btn green" id="m-link" href="#">Visit live site</a>
+      <a class="btn" id="m-link" href="#">Visit live site</a>
     </div>
   </div>
 </dialog>
