@@ -46,57 +46,34 @@ form.addEventListener('submit',function(e){
   .then(function(){sendBtn.disabled=false});
 });
 
-/* project modal: edit the text below for each project */
-var projects={
-  brandme:{
-    color:'var(--pink)',tag:'Agency site',title:'BrandME',
-    text:['A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.',
-          'Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration.'],
-    tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'https://brandme.com.ng'
-  },
-  edurocks:{
-    color:'var(--green)',tag:'In progress',title:'Edurocks',
-    text:['A learning platform for anyone who wants to start in tech, and for people already in tech who want to refine their knowledge.',
-          'This is an early MVP built with HTML, CSS and JavaScript, with no sign-in yet. It is still in progress.'],
-    tools:['HTML','CSS','JavaScript'],link:'https://edurocks.vercel.app'
-  },
-  tonias:{
-    color:'var(--yellow)',tag:'Nail tech portfolio',title:'Tonia’s Luxe',
-    text:['A portfolio website for Anthonia, the nail tech who runs Tonia’s Luxe.',
-          'Built with HTML, CSS and JavaScript. Finished.'],
-    tools:['HTML','CSS','JavaScript'],link:'https://tonialuxe.vercel.app'
-  },
-  aurora:{
-    color:'var(--blue)',tag:'Not started',title:'Aurora',
-    text:['A blog writing platform. I haven’t started building it yet.'],
-    tools:[],link:''
-  }
-};
-
+/* project modal: reads everything from the project card in index.html (the text lives in the card's <template>), so each project is written only once */
 var modal=document.getElementById('modal');
 var lastBtn=null;
 
-function openProject(id,btn){
-  var p=projects[id];if(!p)return;
+function openProject(btn){
+  var card=btn.closest('.proj');
+  var top=card.querySelector('.top');
+  var tpl=card.querySelector('template').content;
   lastBtn=btn;
-  document.getElementById('m-top').style.background=p.color;
-  document.getElementById('m-tag').textContent=p.tag;
-  document.getElementById('m-title').textContent=p.title;
+  document.getElementById('m-top').style.background=getComputedStyle(top).backgroundColor;
+  document.getElementById('m-tag').textContent=top.querySelector('span').textContent;
+  document.getElementById('m-title').textContent=card.querySelector('h3').textContent;
   var text=document.getElementById('m-text');text.innerHTML='';
-  p.text.forEach(function(t){var el=document.createElement('p');el.textContent=t;text.appendChild(el)});
+  tpl.querySelectorAll('p').forEach(function(p){text.appendChild(p.cloneNode(true))});
+  var tools=tpl.querySelectorAll('li');
   var list=document.getElementById('m-list');list.innerHTML='';
-  list.style.display=p.tools.length?'':'none';
-  p.tools.forEach(function(t){var li=document.createElement('li');li.textContent=t;list.appendChild(li)});
+  list.style.display=tools.length?'':'none';
+  tools.forEach(function(li){list.appendChild(li.cloneNode(true))});
   var visit=document.getElementById('m-link');
-  if(p.link){visit.href=p.link;visit.target='_blank';visit.rel='noopener noreferrer';visit.style.display=''}
-  else{visit.style.display='none'} /* no live site yet: hide the button */
+  if(btn.dataset.link){visit.href=btn.dataset.link;visit.target='_blank';visit.rel='noopener noreferrer';visit.style.display=''}
+  else{visit.style.display='none'} /* no live site: hide the button */
   modal.showModal();
   document.body.style.overflow='hidden';
 }
 function closeProject(){modal.close()}
 
 document.querySelectorAll('[data-project]').forEach(function(b){
-  b.addEventListener('click',function(){openProject(b.dataset.project,b)});
+  b.addEventListener('click',function(){openProject(b)});
 });
 document.getElementById('m-close').addEventListener('click',closeProject);
 modal.addEventListener('click',function(e){if(e.target===modal)closeProject()}); /* tap outside to close */
