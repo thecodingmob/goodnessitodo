@@ -60,7 +60,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1080px;margin-inline: auto;padding: 20px}
-section{padding:clamp(48px,9vw,96px) 0}
+section{padding:clamp(36px,6vw,64px) 0}
 
 /* header */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:var(--bd)}
@@ -111,6 +111,7 @@ h1 .role{display:inline-block;margin-top:14px;background:var(--yellow);color:#00
 /* projects */
 .projects{display:grid;grid-template-columns:1fr;gap:28px}
 @media (min-width:560px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.projects{grid-template-columns:repeat(4,1fr)}}
 .proj{display:flex;flex-direction:column}
 .proj .top{height:170px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;border-bottom:var(--bd);color:#000;overflow:hidden}
 .proj .top b{font-size:7rem;line-height:.7;font-weight:800;letter-spacing:-.05em}
@@ -217,7 +218,6 @@ nav a[aria-current]{border-color:var(--ink);background:var(--surface)}
 .blog-hero{padding-bottom:20px}
 .blog-hero .lead{margin-bottom:0}
 h1 .tag{display:inline-block;background:var(--pink);color:#000;border:var(--bd);box-shadow:var(--sh);padding:.05em .25em;transform:rotate(-1.5deg)}
-.filters[hidden]{display:none}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
 .filter{font:inherit;font-weight:800;color:#000;background:#fff;border:var(--bd);padding:6px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
 .filter[aria-pressed="true"]{background:var(--yellow);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
@@ -272,5 +272,11 @@ h1 .tag{display:inline-block;background:var(--pink);color:#000;border:var(--bd);
   .photo-card{background:var(--yellow);border:var(--bd);box-shadow:12px 12px 0 var(--ink);aspect-ratio:1/1;overflow:hidden;transform:rotate(2deg)}
   .photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
   .photo-badge{position:absolute;left:-18px;bottom:26px;background:var(--pink);color:#000;font-weight:800;border:var(--bd);padding:8px 16px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg)}
+}
+
+/* ---- readability: your body font has one thin weight, so paragraphs get a light stroke and a touch more size ---- */
+.about-grid p:not(.big),.proj p,.contact-card p,.prose p,.prose li{
+  -webkit-text-stroke:.35px currentColor;
+  font-size:1.1rem;
 }
 
