@@ -1,0 +1,22 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Site checks (links, anchors, JSON-LD, XML, CSP hashes)
+        run: python3 tools/check_site.py
+      - name: Python compiles
+        run: python3 -m py_compile api/contact.py tools/update_sitemap.py tools/check_site.py
+      - name: JavaScript syntax
+        run: |
+          node --check js/main.js
+          node --check js/blog.js

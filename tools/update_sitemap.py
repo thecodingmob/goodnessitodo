@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds sitemap.xml and the blogPost list in blog.html from the files in blog/.
+"""Rebuilds sitemap.xml, feed.xml and the blogPost list in blog.html from the files in blog/.
 
 Run it from the project folder before you commit:
 
@@ -14,7 +14,9 @@ import html
 import json
 import re
 import subprocess
+from html.parser import HTMLParser
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://goodnessitodo.vercel.app"
@@ -40,9 +42,25 @@ def file_date(path):
     return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
 
 
+class _MetaParser(HTMLParser):
+    """Collects <meta> tags as dicts, whatever order the attributes are in."""
+
+    def __init__(self):
+        super().__init__()
+        self.metas = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            self.metas.append(dict(attrs))
+
+
 def meta(text, prop):
-    m = re.search(r'<meta\s+property="%s"\s+content="([^"]*)"' % re.escape(prop), text)
-    return html.unescape(m.group(1)) if m else None
+    parser = _MetaParser()
+    parser.feed(text)
+    for attrs in parser.metas:
+        if attrs.get("property") == prop or attrs.get("name") == prop:
+            return attrs.get("content")
+    return None
 
 
 def read_post(path):
@@ -55,6 +73,7 @@ def read_post(path):
     mod = re.search(r'"dateModified":\s*"([^"]+)"', text)
     return {
         "title": title,
+        "description": meta(text, "description") or "",
         "url": f"{BASE}/blog/{path.name}",
         "published": published,
         "modified": mod.group(1) if mod else file_date(path),
@@ -73,7 +92,8 @@ def main():
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    lines += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
+    lines += [f"  <url><loc>{xml_escape(u)}</loc><lastmod>{xml_escape(d)}</lastmod></url>"
+              for u, d in urls]
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -90,7 +110,31 @@ def main():
         text = text[:m.start(2)] + new + text[m.end(2):]
         blog.write_text(text, encoding="utf-8")
 
+    # Atom feed, newest post first, from the same post data
+    feed_updated = max([p["modified"] for p in posts], default=TODAY)
+    feed = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<feed xmlns="http://www.w3.org/2005/Atom">',
+            "  <title>Goodness Itodo’s blog</title>",
+            "  <subtitle>Notes on building websites, learning on a mobile-first setup, and growing BrandME.</subtitle>",
+            f'  <link href="{BASE}/blog.html"/>',
+            f'  <link rel="self" href="{BASE}/feed.xml"/>',
+            f"  <id>{BASE}/blog.html</id>",
+            f"  <updated>{xml_escape(feed_updated)}T00:00:00Z</updated>",
+            "  <author><name>Goodness Itodo</name></author>"]
+    for post in posts:
+        feed += ["  <entry>",
+                 f"    <title>{xml_escape(post['title'])}</title>",
+                 f'    <link href="{xml_escape(post["url"])}"/>',
+                 f"    <id>{xml_escape(post['url'])}</id>",
+                 f"    <published>{xml_escape(post['published'])}T00:00:00Z</published>",
+                 f"    <updated>{xml_escape(post['modified'])}T00:00:00Z</updated>",
+                 f"    <summary>{xml_escape(post['description'])}</summary>",
+                 "  </entry>"]
+    feed.append("</feed>")
+    (ROOT / "feed.xml").write_text("\n".join(feed) + "\n", encoding="utf-8")
+
     print(f"sitemap.xml: {len(urls)} pages")
+    print(f"feed.xml: {len(posts)} post(s)")
     print(f"blog.html structured data: {len(posts)} post(s)")
 
 

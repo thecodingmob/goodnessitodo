@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodness Itodo | Web Developer</title>
 <meta name="description" content="Frontend developer building fast, mobile-friendly websites for small businesses. Founder of BrandME, websites in 7 days or less.">
-<meta name="theme-color" content="#FFD23F">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFD23F">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16112B">
 <link rel="canonical" href="https://goodnessitodo.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Goodness Itodo">
 <meta property="og:title" content="Goodness Itodo | Web Developer">
 <meta property="og:description" content="Frontend developer building fast, mobile-friendly websites for small businesses. Founder of BrandME, websites in 7 days or less.">
@@ -17,7 +19,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Goodness Itodo, web developer. Websites in 7 days or less.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Goodness Itodo | Web Developer">
+<meta name="twitter:description" content="Frontend developer building fast, mobile-friendly websites for small businesses. Founder of BrandME, websites in 7 days or less.">
+<meta name="twitter:image" content="https://goodnessitodo.vercel.app/img/og-image.png">
+<meta name="twitter:image:alt" content="Goodness Itodo, web developer. Websites in 7 days or less.">
 <meta name="twitter:creator" content="@thecodingmob">
+<link rel="alternate" type="application/atom+xml" title="Goodness Itodo’s blog" href="feed.xml">
+<link rel="preload" href="css/Mograph.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="css/artifictrial-black.otf" as="font" type="font/otf" crossorigin>
 <link rel="icon" href="img/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -31,7 +40,7 @@
       "@id": "https://goodnessitodo.vercel.app/#website",
       "url": "https://goodnessitodo.vercel.app/",
       "name": "Goodness Itodo",
-      "inLanguage": "en",
+      "inLanguage": "en-NG",
       "publisher": {
         "@id": "https://goodnessitodo.vercel.app/#person"
       }
@@ -133,11 +142,12 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
       <div class="id">
-        <div class="avatar">GI<img src="img/profile_icon.jpg" alt="Goodness Itodo" onerror="this.remove()"></div>
-        <div class="sticker">Studying</div>
+        <div class="avatar">GI<img src="img/profile_icon.jpg" alt="" width="800" height="800" decoding="async" data-remove-on-error></div>
+        <div class="sticker">Available for new projects</div>
       </div>
       <h1>Goodness<br>Itodo.<br><span class="role">Web developer.</span></h1>
-      <p class="lead">Frontend developer who crafts to perfection. I don’t just design, I engineer.</p>
+      <p class="lead">I build fast, mobile-friendly websites for small businesses — designed, built and launched in 7 days or less.</p>
+      <p class="proof">Founder of BrandME &middot; Working remotely with small businesses and SMEs</p>
       <div class="actions">
         <a class="btn" href="#contact">Hire me</a>
         <a class="btn alt" href="#projects">View work</a>
@@ -145,7 +155,7 @@
       </div>
       </div>
       <div class="hero-photo">
-        <div class="photo-card"><img src="img/profile_icon.jpg" alt="Goodness Itodo" width="1080" height="1080" onerror="this.remove()"></div>
+        <div class="photo-card"><img src="img/profile_icon.jpg" alt="Goodness Itodo" width="800" height="800" decoding="async" data-remove-on-error></div>
         <div class="photo-badge">Founder of BrandME</div>
       </div>
     </div>
@@ -177,6 +187,7 @@
         <div class="card tech">React<small>Interfaces</small></div>
         <div class="card tech">Python<small>Web apps</small></div>
       </div>
+      <p class="stack-note">Core offer: websites and frontend interfaces, built mobile-first.</p>
     </div>
   </section>
 
@@ -185,17 +196,84 @@
       <h2 class="p">Projects</h2>
       <div class="projects">
         <article class="card proj">
-          <div class="top shot" style="background:var(--pink)"><img src="img/projects/brandme.jpg" alt="Screenshot of the BrandME website" width="720" height="450" loading="lazy"><span>Agency site</span></div>
+          <div class="top shot shot-pink"><img src="img/projects/brandme.jpg" alt="Screenshot of the BrandME website" width="720" height="450" loading="lazy"><span>Agency site</span></div>
           <div class="body"><h3>BrandME</h3><p>A website creation agency built for small businesses and brands.</p></div>
-          <div class="foot"><button type="button" class="btn" data-project="brandme">View project</button></div>
+          <div class="foot"><button type="button" class="btn" data-project="brandme">View project</button><a class="btn alt" href="https://brandme.com.ng" target="_blank" rel="noopener noreferrer">Visit live site</a></div>
         </article>
         <article class="card proj">
-          <div class="top shot" style="background:var(--yellow)"><img src="img/projects/tonias-luxe.jpg" alt="Screenshot of the Tonia’s Luxe website" width="720" height="450" loading="lazy"><span>Beauty portfolio</span></div>
+          <div class="top shot shot-yellow"><img src="img/projects/tonias-luxe.jpg" alt="Screenshot of the Tonia’s Luxe website" width="720" height="450" loading="lazy"><span>Beauty portfolio</span></div>
           <div class="body"><h3>Tonia’s Luxe</h3><p>A portfolio website for a nail tech, lash tech and hair stylist.</p></div>
-          <div class="foot"><button type="button" class="btn" data-project="tonias">View project</button></div>
+          <div class="foot"><button type="button" class="btn" data-project="tonias">View project</button><a class="btn alt" href="https://tonialuxe.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site</a></div>
         </article>
       </div>
       <div class="more"><a class="btn alt" href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">View all projects</a></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="p">Services</h2>
+      <div class="packages">
+        <article class="card package">
+          <h3>Website in 7 days or less</h3>
+          <p>A done-for-you website for small businesses and SMEs, through BrandME: fast, mobile-friendly and built around getting enquiries, without you handling the technical work.</p>
+          <a class="btn" href="#contact">Start a project</a>
+        </article>
+        <article class="card package">
+          <h3>Frontend build</h3>
+          <p>Responsive interfaces with HTML, CSS and JavaScript, built mobile-first so your site works properly on the phones your customers actually use.</p>
+          <a class="btn" href="#contact">Start a project</a>
+        </article>
+        <article class="card package">
+          <h3>Practical features</h3>
+          <p>Useful additions such as WhatsApp-connected quote forms, contact forms that email you directly, and Meta and TikTok pixel integration.</p>
+          <a class="btn" href="#contact">Start a project</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2 class="p">How it works</h2>
+      <div class="process-grid">
+        <article class="card step"><span class="step-num">1</span><h3>Enquiry</h3><p>Send a message below with your project type and timeline, and what the website needs to do for your business.</p></article>
+        <article class="card step"><span class="step-num">2</span><h3>Brief</h3><p>We agree the pages, features, content and scope before any building starts, so there are no surprises later.</p></article>
+        <article class="card step"><span class="step-num">3</span><h3>Build</h3><p>I design and build the site mobile-first, and you review it as it comes together.</p></article>
+        <article class="card step"><span class="step-num">4</span><h3>Launch</h3><p>The site goes live, we check the contact routes work, and we agree what support you need afterwards.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="p">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How much does a website cost?</summary>
+          <p>It depends on the pages and features you need, so I quote after hearing about the project rather than listing a one-size price here. Tell me your project type and timeline in the form below and I’ll come back with a clear quote before any work starts.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>BrandME websites are delivered in 7 days or less. The exact timeline depends on the scope we agree and how quickly content and feedback come back, which we’ll settle in the brief.</p>
+        </details>
+        <details>
+          <summary>What content do you need from me?</summary>
+          <p>Your business name, what you offer, contact details, and any text, photos or logo you already have. If some of that is missing, we’ll work out what the site needs during the brief.</p>
+        </details>
+        <details>
+          <summary>What about the domain and hosting?</summary>
+          <p>If you already have a domain, we can use it. If not, we’ll discuss the options as part of the project so the site is set up in a way you control.</p>
+        </details>
+        <details>
+          <summary>Can I ask for changes?</summary>
+          <p>Yes — you review the site as it is built. We agree the scope and how revisions work in the brief, before building starts.</p>
+        </details>
+        <details>
+          <summary>What happens after launch?</summary>
+          <p>We check that enquiries reach you, and agree what ongoing support or updates you want. Message me below if you already know what you’ll need.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -207,9 +285,9 @@
       <div class="scroller">
         <ul class="tag-list scroller__inner">
             <li>Web design</li>
-            <li>Software development</li>
-            <li>Product management</li>
-            <li>Python web development</li>
+            <li>Frontend development</li>
+            <li>Mobile-friendly websites</li>
+            <li>Websites in 7 days or less</li>
         </ul>
       </div>
   </section>
@@ -218,7 +296,7 @@
     <div class="wrap">
       <h2 class="p">Let’s have a conversation</h2>
       <div class="card contact-card">
-        <p>I’m interested in connecting with as many like-minded people as possible. Send me a quick message with the form below, or reach out on any social platform.</p>
+        <p>Tell me about your project: what you need, and when you need it. Add your project type and timeline if you know them, or just send a message and we’ll work it out.</p>
         <address class="reach">
           <span><strong>Email:</strong> <a href="mailto:itodogoodness01@gmail.com">itodogoodness01@gmail.com</a></span>
           <span><strong>Elsewhere:</strong> <a href="https://www.linkedin.com/in/goodness-itodo-968410326" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="https://goodnessitodo.substack.com" target="_blank" rel="noopener noreferrer">Substack</a> &middot; <a href="https://www.tiktok.com/@codewithgoody" target="_blank" rel="noopener noreferrer">TikTok</a> &middot; <a href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://x.com/thecodingmob" target="_blank" rel="noopener noreferrer">X</a></span>
@@ -226,11 +304,31 @@
         <form id="form" action="/api/contact" method="post" novalidate>
           <div class="row">
             <div>
-                <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-            <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+                <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+            <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
           </div>
-          <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
-          <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="row">
+            <div><label for="project_type">Project type (optional)</label>
+              <select id="project_type" name="project_type">
+                <option value="">Not sure yet</option>
+                <option value="new-website">New website</option>
+                <option value="website-redesign">Website redesign</option>
+                <option value="frontend-build">Frontend build</option>
+                <option value="practical-feature">Practical feature or integration</option>
+                <option value="something-else">Something else</option>
+              </select></div>
+            <div><label for="timeline">Timeline (optional)</label>
+              <select id="timeline" name="timeline">
+                <option value="">Not sure yet</option>
+                <option value="as-soon-as-possible">As soon as possible</option>
+                <option value="next-few-weeks">In the next few weeks</option>
+                <option value="one-to-three-months">In 1–3 months</option>
+                <option value="flexible">Flexible</option>
+              </select></div>
+          </div>
+          <div><label for="message">Message</label><textarea id="message" name="message" minlength="5" maxlength="5000" required></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="hp_check_7f3">Leave this field empty</label><input id="hp_check_7f3" name="hp_check_7f3" type="text" tabindex="-1" autocomplete="off"></div>
+          <noscript><p>JavaScript is off, so this form will send the normal way. You can also email me directly at <a href="mailto:itodogoodness01@gmail.com">itodogoodness01@gmail.com</a>.</p></noscript>
           <div><button class="btn" type="submit">Send message</button></div>
           <p id="status" role="status"></p>
         </form>
@@ -260,7 +358,7 @@
       <button class="m-close" type="button" id="m-close" aria-label="Close project details">&times;</button>
     </div>
     <div class="m-body">
-      <img id="m-img" class="m-img" alt="" style="display:none">
+      <img id="m-img" class="m-img is-hidden" alt="" width="720" height="450">
       <h3 id="m-title"></h3>
       <div id="m-text"></div>
       <ul class="m-list" id="m-list"></ul>

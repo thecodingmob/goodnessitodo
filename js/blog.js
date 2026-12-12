@@ -16,6 +16,8 @@
     if(t&&topics.indexOf(t)<0)topics.push(t);
   });
 
+  if(topics.length<2)return; /* one topic needs no filter; the bar stays hidden */
+
   var buttons=[];
   ['All'].concat(topics).forEach(function(name){
     var b=document.createElement('button');
