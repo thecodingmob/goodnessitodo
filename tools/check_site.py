@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "blog.html", "404.html"] + sorted(
+PAGES = ["index.html", "blog.html", "404.html", "admin.html"] + sorted(
     str(p.relative_to(ROOT)) for p in (ROOT / "blog").glob("*.html"))
 problems = []
 
@@ -40,11 +40,14 @@ class Page(HTMLParser):
         self.inline = []        # inline style / on* attributes
         self.jsonld = []
         self._in_jsonld = False
+        self.metas = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "html":
             self.lang = attrs.get("lang")
+        if tag == "meta" and attrs.get("name"):
+            self.metas[attrs["name"]] = attrs.get("content", "")
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         for attr in ("href", "src", "action"):
@@ -145,6 +148,57 @@ for rel in ("index.html", "js/main.js", "api/contact.py"):
     check("hp_check_7f3" in text, f"{rel}: honeypot field hp_check_7f3 not found")
     check('name="website"' not in text and 'data.get("website")' not in text,
           f"{rel}: old honeypot name 'website' still present")
+
+
+# admin page: private, unlinked from public nav, and no secrets in browser code
+admin_html = (ROOT / "admin.html").read_text(encoding="utf-8")
+check("noindex" in pages.get("admin.html", Page()).metas.get("robots", ""),
+      "admin.html: robots meta must include noindex")
+for rel in ("index.html", "blog.html"):
+    check("admin.html" not in (ROOT / rel).read_text(encoding="utf-8"),
+          f"{rel}: must not link to the admin page")
+robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+check("Disallow: /admin" in robots, "robots.txt: must disallow /admin")
+admin_js = (ROOT / "js/admin.js").read_text(encoding="utf-8")
+check("localStorage" not in admin_js and "sessionStorage" not in admin_js,
+      "js/admin.js: must not store credentials or tokens in web storage")
+check("GITHUB_TOKEN" not in admin_js and "ADMIN_PASSWORD" not in admin_js,
+      "js/admin.js: secrets must never reach browser code")
+
+# content data files (managed via /admin) must be valid and point at real files
+try:
+    projects = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))["projects"]
+    posts = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))["posts"]
+    project_ids = [p.get("id") for p in projects]
+    check(len(project_ids) == len(set(project_ids)), "data/projects.json: duplicate project ids")
+    for project in projects:
+        image = str(project.get("image", ""))
+        if image and not image.startswith("https://"):
+            check((ROOT / image).exists(),
+                  f"data/projects.json: {project.get('id')} image {image} is missing")
+    slugs = [p.get("slug") for p in posts]
+    check(len(slugs) == len(set(slugs)), "data/posts.json: duplicate post slugs")
+    for post in posts:
+        check((ROOT / str(post.get("url", ""))).exists(),
+              f"data/posts.json: {post.get('slug')} article file is missing")
+except Exception as exc:
+    problems.append(f"data files do not parse: {exc}")
+
+# markers the admin backend regenerates must exist
+check("<!-- projects:start -->" in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "index.html: projects markers missing")
+check("<!-- posts:start -->" in (ROOT / "blog.html").read_text(encoding="utf-8"),
+      "blog.html: posts markers missing")
+
+# Python backends and tools must at least compile
+for rel in ("api/contact.py", "api/admin.py", "tools/update_sitemap.py",
+            "tools/check_site.py", "tools/test_admin.py"):
+    path = ROOT / rel
+    if path.exists():
+        try:
+            compile(path.read_text(encoding="utf-8"), rel, "exec")
+        except SyntaxError as exc:
+            problems.append(f"{rel}: does not compile: {exc}")
 
 if problems:
     print("Site checks FAILED:")

@@ -93,55 +93,137 @@ form.addEventListener('submit',function(e){
   });
 });
 
-/* project modal: edit the text below for each project */
-var projects={
-  brandme:{
-    colorClass:'m-top-pink',tag:'Agency site',title:'BrandME',
-    image:'img/projects/brandme.jpg',imageAlt:'Screenshot of the BrandME website',
-    text:['A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.',
-          'Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration.'],
-    tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],link:'https://brandme.com.ng'
-  },
-  tonias:{
-    colorClass:'m-top-yellow',tag:'Beauty portfolio',title:'Tonia’s Luxe',
-    image:'img/projects/tonias-luxe.jpg',imageAlt:'Screenshot of the Tonia’s Luxe website',
-    text:['A portfolio website for Anthonia, a nail technician, cluster lash tech and hair stylist who runs Tonia’s Luxe. It covers her services, pricing and recent work, with a Book Now link.',
-          'Built with HTML, CSS and JavaScript.'],
-    tools:['HTML','CSS','JavaScript'],link:'https://tonialuxe.vercel.app'
-  }
-};
-
+/* projects: rendered from data/projects.json (managed via /admin).
+   The static cards in index.html stay as the no-JS / fetch-failed fallback,
+   and the admin backend regenerates them on publish, so they never drift. */
+var projects={};
 var modal=document.getElementById('modal');
 var lastBtn=null;
+
+function safeImageSrc(src){
+  src=String(src||'');
+  if(/^https:\/\//.test(src)||/^img\/[A-Za-z0-9._\/-]+$/.test(src))return src;
+  return '';
+}
+function safeLiveUrl(url){
+  url=String(url||'');
+  return /^https:\/\//.test(url)?url:'';
+}
 
 function openProject(id,btn){
   var p=projects[id];if(!p)return;
   lastBtn=btn;
-  document.getElementById('m-top').className='m-top '+p.colorClass;
-  document.getElementById('m-tag').textContent=p.tag;
-  document.getElementById('m-title').textContent=p.title;
+  var accent=(p.accent==='yellow')?'yellow':'pink';
+  document.getElementById('m-top').className='m-top m-top-'+accent;
+  document.getElementById('m-tag').textContent=p.category||'';
+  document.getElementById('m-title').textContent=p.title||'';
   var shot=document.getElementById('m-img');
-  if(p.image){shot.src=p.image;shot.alt=p.imageAlt||'';shot.classList.remove('is-hidden')}
+  var src=safeImageSrc(p.image);
+  if(src){shot.src=src;shot.alt=p.imageAlt||'';shot.classList.remove('is-hidden')}
   else{shot.removeAttribute('src');shot.classList.add('is-hidden')}
   var text=document.getElementById('m-text');text.innerHTML='';
-  p.text.forEach(function(t){var el=document.createElement('p');el.textContent=t;text.appendChild(el)});
+  (p.text&&p.text.length?p.text:[p.description||'']).forEach(function(t){
+    var el=document.createElement('p');el.textContent=t;text.appendChild(el);
+  });
+  var highlights=document.getElementById('m-highlights');
+  var highlightsTitle=document.getElementById('m-highlights-title');
+  highlights.innerHTML='';
+  var hasHighlights=!!(p.highlights&&p.highlights.length);
+  highlights.classList.toggle('is-hidden',!hasHighlights);
+  highlightsTitle.classList.toggle('is-hidden',!hasHighlights);
+  (p.highlights||[]).forEach(function(t){
+    var li=document.createElement('li');li.textContent=t;highlights.appendChild(li);
+  });
   var list=document.getElementById('m-list');list.innerHTML='';
-  list.classList.toggle('is-hidden',!p.tools.length);
-  p.tools.forEach(function(t){var li=document.createElement('li');li.textContent=t;list.appendChild(li)});
+  list.classList.toggle('is-hidden',!(p.tools&&p.tools.length));
+  (p.tools||[]).forEach(function(t){
+    var li=document.createElement('li');li.textContent=t;list.appendChild(li);
+  });
   var visit=document.getElementById('m-link');
-  if(p.link){visit.href=p.link;visit.target='_blank';visit.rel='noopener noreferrer';visit.classList.remove('is-hidden')}
+  var live=safeLiveUrl(p.url);
+  if(live){visit.href=live;visit.target='_blank';visit.rel='noopener noreferrer';visit.classList.remove('is-hidden')}
   else{visit.classList.add('is-hidden')} /* no live site yet: hide the button */
   modal.showModal();
   document.body.style.overflow='hidden';
 }
 function closeProject(){modal.close()}
 
-document.querySelectorAll('[data-project]').forEach(function(b){
-  b.addEventListener('click',function(){openProject(b.dataset.project,b)});
-});
+function bindProjectButtons(scope){
+  scope.querySelectorAll('[data-project]').forEach(function(b){
+    b.addEventListener('click',function(){openProject(b.dataset.project,b)});
+  });
+}
 document.getElementById('m-close').addEventListener('click',closeProject);
 modal.addEventListener('click',function(e){if(e.target===modal)closeProject()}); /* tap outside to close */
 modal.addEventListener('close',function(){document.body.style.overflow='';if(lastBtn)lastBtn.focus()});
+
+function projectCard(p){
+  var accent=(p.accent==='yellow')?'yellow':'pink';
+  var card=document.createElement('article');
+  card.className='card proj';
+  var top=document.createElement('div');
+  top.className='top shot shot-'+accent;
+  var src=safeImageSrc(p.image);
+  if(src){
+    var img=document.createElement('img');
+    img.src=src;img.alt=p.imageAlt||'';img.width=720;img.height=450;img.loading='lazy';
+    top.appendChild(img);
+  }
+  var tag=document.createElement('span');tag.textContent=p.category||'';
+  top.appendChild(tag);
+  var body=document.createElement('div');body.className='body';
+  var h=document.createElement('h3');h.textContent=p.title||'';
+  var desc=document.createElement('p');desc.textContent=p.description||'';
+  body.appendChild(h);body.appendChild(desc);
+  var foot=document.createElement('div');foot.className='foot';
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='btn';btn.dataset.project=p.id;btn.textContent='View project';
+  foot.appendChild(btn);
+  var live=safeLiveUrl(p.url);
+  if(live){
+    var a=document.createElement('a');
+    a.className='btn alt';a.href=live;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent='Visit live site';
+    foot.appendChild(a);
+  }
+  card.appendChild(top);card.appendChild(body);card.appendChild(foot);
+  return card;
+}
+
+fetch('data/projects.json')
+  .then(function(res){if(!res.ok)throw new Error('projects');return res.json()})
+  .then(function(data){
+    var list=(data&&data.projects)||[];
+    if(!list.length)throw new Error('projects');
+    list.sort(function(a,b){
+      if(!!a.featured!==!!b.featured)return a.featured?-1:1;
+      return (a.order||999)-(b.order||999);
+    });
+    projects={};
+    list.forEach(function(p){projects[p.id]=p});
+    var container=document.getElementById('projects-list');
+    container.innerHTML='';
+    list.forEach(function(p){container.appendChild(projectCard(p))});
+    bindProjectButtons(container);
+  })
+  .catch(function(){
+    /* Keep the static fallback cards. Their modal data is the two original
+       projects, so the buttons still work if the data file cannot load. */
+    projects={
+      brandme:{accent:'pink',category:'Agency site',title:'BrandME',
+        image:'img/projects/brandme.jpg',imageAlt:'Screenshot of the BrandME website',
+        text:['A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.',
+              'Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration.'],
+        tools:['HTML','CSS','JavaScript','WhatsApp forms','Meta Pixel','TikTok Pixel'],
+        highlights:[],url:'https://brandme.com.ng'},
+      tonias:{accent:'yellow',category:'Beauty portfolio',title:'Tonia’s Luxe',
+        image:'img/projects/tonias-luxe.jpg',imageAlt:'Screenshot of the Tonia’s Luxe website',
+        text:['A portfolio website for Anthonia, a nail technician, cluster lash tech and hair stylist who runs Tonia’s Luxe. It covers her services, pricing and recent work, with a Book Now link.',
+              'Built with HTML, CSS and JavaScript.'],
+        tools:['HTML','CSS','JavaScript'],highlights:[],url:'https://tonialuxe.vercel.app'}
+    };
+    bindProjectButtons(document);
+  });
 
 const scrollers = document.querySelectorAll(".scroller");
 

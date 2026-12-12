@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "slug": "deploying-from-my-phone",
+      "title": "I Deployed My Portfolio From My Phone. Here Is What Broke First.",
+      "date": "2026-12-07",
+      "modified": "2026-12-12",
+      "topic": "Learning",
+      "excerpt": "How a mobile-first developer got a portfolio and its contact form backend live, and the deployment errors that taught me the most.",
+      "readingMinutes": 3,
+      "url": "blog/deploying-from-my-phone.html"
+    }
+  ]
+}

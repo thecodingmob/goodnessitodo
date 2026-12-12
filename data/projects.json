@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "id": "brandme",
+      "title": "BrandME",
+      "category": "Agency site",
+      "description": "A website creation agency built for small businesses and brands.",
+      "text": [
+        "A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.",
+        "Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration."
+      ],
+      "image": "img/projects/brandme.jpg",
+      "imageAlt": "Screenshot of the BrandME website",
+      "tools": ["HTML", "CSS", "JavaScript", "WhatsApp forms", "Meta Pixel", "TikTok Pixel"],
+      "highlights": [],
+      "url": "https://brandme.com.ng",
+      "accent": "pink",
+      "order": 1,
+      "featured": false
+    },
+    {
+      "id": "tonias",
+      "title": "Tonia’s Luxe",
+      "category": "Beauty portfolio",
+      "description": "A portfolio website for a nail tech, lash tech and hair stylist.",
+      "text": [
+        "A portfolio website for Anthonia, a nail technician, cluster lash tech and hair stylist who runs Tonia’s Luxe. It covers her services, pricing and recent work, with a Book Now link.",
+        "Built with HTML, CSS and JavaScript."
+      ],
+      "image": "img/projects/tonias-luxe.jpg",
+      "imageAlt": "Screenshot of the Tonia’s Luxe website",
+      "tools": ["HTML", "CSS", "JavaScript"],
+      "highlights": [],
+      "url": "https://tonialuxe.vercel.app",
+      "accent": "yellow",
+      "order": 2,
+      "featured": false
+    }
+  ]
+}
