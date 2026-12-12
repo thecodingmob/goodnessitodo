@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Goodness Itodo’s blog</title>
+  <subtitle>Notes on building websites, learning on a mobile-first setup, and growing BrandME.</subtitle>
+  <link href="https://goodnessitodo.vercel.app/blog.html"/>
+  <link rel="self" href="https://goodnessitodo.vercel.app/feed.xml"/>
+  <id>https://goodnessitodo.vercel.app/blog.html</id>
+  <updated>2026-12-12T00:00:00Z</updated>
+  <author><name>Goodness Itodo</name></author>
+  <entry>
+    <title>I Deployed My Portfolio From My Phone. Here Is What Broke First.</title>
+    <link href="https://goodnessitodo.vercel.app/blog/deploying-from-my-phone.html"/>
+    <id>https://goodnessitodo.vercel.app/blog/deploying-from-my-phone.html</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>How a mobile-first developer got a portfolio and its contact form backend live, and the deployment errors that taught me the most.</summary>
+  </entry>
+</feed>
