@@ -9,6 +9,7 @@
 .admin-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 .nav-btn{font:inherit;font-weight:600;font-size:.95rem;min-height:44px;padding:4px 10px;
   background:var(--pink);color:#000;border:var(--bd);cursor:pointer}
+@media (max-width:520px){.nav-btn{font-size:clamp(.82rem,4.2vw,.92rem);padding:4px clamp(5px,1.6vw,8px);white-space:nowrap}}
 #admin-status{font-weight:800;margin:0 0 20px}
 #admin-status:not(:empty){border:var(--bd);background:var(--yellow);color:#000;
   padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
