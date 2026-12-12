@@ -67,7 +67,15 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:nowrap;justify-content:flex-end}
 nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:.95rem;padding:4px 10px;border:3px solid transparent}
 nav a:hover{border-color:var(--ink);background:var(--surface)}
-@media (max-width:520px){header .wrap{padding-left:14px;padding-right:14px}nav{flex:1 1 100%}nav ul{gap:0;justify-content:space-between;flex-wrap:wrap}nav a{padding:4px 7px;font-size:.88rem;border-width:2px}}
+/* mobile: logo and nav stay on one line; sizes shrink fluidly so all links fit */
+@media (max-width:520px){
+  html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+  header .wrap{flex-wrap:nowrap;gap:clamp(2px,1vw,8px);padding:10px clamp(10px,3.5vw,20px)}
+  .logo{flex:none;font-size:clamp(1rem,5vw,1.2rem);padding:2px clamp(6px,2vw,10px)}
+  nav{flex:0 1 auto;min-width:0}
+  nav ul{gap:0;flex-wrap:nowrap}
+  nav a{padding:4px clamp(3px,1.6vw,8px);font-size:clamp(.82rem,4.2vw,.92rem);border-width:2px;white-space:nowrap}
+}
 
 /* buttons */
 .btn{display:inline-block;font:inherit;font-weight:800;color:#000;background:var(--yellow);border:var(--bd);padding:12px 22px;box-shadow:var(--sh);text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
