@@ -309,3 +309,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
   .btn,footer a.chip,.filter,.m-close{transition:none}
   dialog[open]{animation:none}
 }
+
+/* project modal: "what I did" list (from data/projects.json) */
+.m-sub{font-size:1.3rem;margin:18px 0 8px}
+.m-highlights{margin:0 0 18px;padding-left:1.2rem}
+.m-highlights li{margin-bottom:6px}

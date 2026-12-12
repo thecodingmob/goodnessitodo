@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin | Goodness Itodo</title>
+<meta name="description" content="Private admin for adding projects and blog posts.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFD23F">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16112B">
+<link rel="preload" href="css/Mograph.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="css/artifictrial-black.otf" as="font" type="font/otf" crossorigin>
+<link rel="icon" href="img/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Goodness Itodo, home">GI</a>
+    <nav aria-label="Admin">
+      <ul>
+        <li><a href="index.html">Site</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><button class="nav-btn is-hidden" type="button" id="logout-btn">Log out</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero admin-hero">
+    <div class="wrap">
+      <div class="sticker">Private</div>
+      <h1>Admin.</h1>
+      <p class="lead">Add a project or a blog post. Publishing commits to GitHub and Vercel redeploys the site — no code editing needed.</p>
+    </div>
+  </section>
+
+  <section class="admin-main">
+    <div class="wrap">
+      <p id="admin-status" role="status"></p>
+
+      <div class="card admin-card" id="setup-card" hidden>
+        <h2 class="admin-h">One-time setup needed</h2>
+        <p>The admin is not switched on yet. Add these environment variables in Vercel (Project Settings &rarr; Environment Variables), then redeploy:</p>
+        <ul class="setup-list" id="setup-missing"></ul>
+        <p>Full steps are in <strong>DEPLOY-VERCEL.md</strong> in the repository. Never put the password or token in a file or a chat.</p>
+      </div>
+
+      <form class="card admin-card" id="login-form" hidden>
+        <h2 class="admin-h">Log in</h2>
+        <div>
+          <label for="password">Admin password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div><button class="btn" type="submit" id="login-btn">Log in</button></div>
+      </form>
+
+      <div id="admin-app" hidden>
+        <div class="admin-tabs" role="group" aria-label="Choose what to add">
+          <button type="button" class="filter" id="tab-project" aria-pressed="true">Add project</button>
+          <button type="button" class="filter" id="tab-post" aria-pressed="false">Add blog post</button>
+        </div>
+
+        <form class="card admin-card" id="project-form">
+          <h2 class="admin-h">Add a project</h2>
+          <div class="row">
+            <div><label for="p-title">Project title</label><input id="p-title" type="text" maxlength="100" required></div>
+            <div><label for="p-category">Category label</label><input id="p-category" type="text" maxlength="40" placeholder="e.g. Beauty portfolio" required></div>
+          </div>
+          <div>
+            <label for="p-description">Short description (shown on the card)</label>
+            <textarea id="p-description" class="short" maxlength="240" required></textarea>
+          </div>
+          <div>
+            <label for="p-details">Longer description (shown when opened, optional)</label>
+            <textarea id="p-details" maxlength="3000" placeholder="One or two paragraphs. Leave a blank line between paragraphs. If you leave this empty, the short description is used."></textarea>
+          </div>
+          <div class="row">
+            <div><label for="p-url">Live site URL (optional)</label><input id="p-url" type="url" inputmode="url" placeholder="https://example.com"></div>
+            <div><label for="p-tools">Tech tags, separated by commas</label><input id="p-tools" type="text" placeholder="HTML, CSS, JavaScript"></div>
+          </div>
+          <div>
+            <label for="p-highlights">What I did (one per line, optional)</label>
+            <textarea id="p-highlights" class="short" placeholder="Designed the homepage&#10;Connected the booking form"></textarea>
+          </div>
+          <div class="row">
+            <div>
+              <label for="p-image">Project image upload (JPG, PNG or WebP, up to 1.5 MB)</label>
+              <input id="p-image" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div><label for="p-image-url">…or image URL (https)</label><input id="p-image-url" type="url" inputmode="url" placeholder="https://example.com/shot.jpg"></div>
+          </div>
+          <img id="p-preview" class="admin-preview is-hidden" alt="Preview of the project image you chose">
+          <div class="row">
+            <div>
+              <label for="p-accent">Card colour</label>
+              <select id="p-accent">
+                <option value="pink">Pink</option>
+                <option value="yellow">Yellow</option>
+              </select>
+            </div>
+            <div><label for="p-order">Order (optional, lower shows first)</label><input id="p-order" type="number" min="1" max="999" inputmode="numeric"></div>
+          </div>
+          <label class="check"><input id="p-featured" type="checkbox"> Featured (show before the others)</label>
+          <div><button class="btn" type="submit" id="project-btn">Publish project</button></div>
+        </form>
+
+        <form class="card admin-card" id="post-form" hidden>
+          <h2 class="admin-h">Add a blog post</h2>
+          <div><label for="b-title">Post title</label><input id="b-title" type="text" maxlength="140" required></div>
+          <div class="row">
+            <div><label for="b-slug">Slug (web address ending)</label><input id="b-slug" type="text" maxlength="70" placeholder="auto-filled from the title"></div>
+            <div><label for="b-date">Date</label><input id="b-date" type="date" required></div>
+          </div>
+          <div class="row">
+            <div><label for="b-topic">Topic</label><input id="b-topic" type="text" maxlength="40" placeholder="e.g. Learning" required></div>
+            <div><label for="b-excerpt">Excerpt (shown on the blog page)</label><input id="b-excerpt" type="text" maxlength="300" required></div>
+          </div>
+          <div>
+            <label for="b-body">Post body</label>
+            <textarea id="b-body" class="tall" required placeholder="Write normally. Blank line = new paragraph.&#10;&#10;## Heading&#10;&#10;- list item&#10;- another item&#10;&#10;Use **bold** and [link text](https://example.com)."></textarea>
+            <p class="hint">Simple formatting only: <code>##</code> headings, <code>-</code> lists, <code>**bold**</code> and https links. Reading time is worked out for you.</p>
+          </div>
+          <div><button class="btn" type="submit" id="post-btn">Publish blog post</button></div>
+        </form>
+
+        <div class="card admin-card">
+          <h2 class="admin-h">Already on the site</h2>
+          <h3 class="admin-sub">Projects</h3>
+          <ul class="content-list" id="project-list"><li>Loading…</li></ul>
+          <h3 class="admin-sub">Blog posts</h3>
+          <ul class="content-list" id="post-list"><li>Loading…</li></ul>
+          <p class="hint">Adding is supported here. Editing or deleting still needs a code change for now — ask Muse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <small>&copy; 2026 Goodness Itodo. Admin — keep your password private.</small>
+  </div>
+</footer>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
