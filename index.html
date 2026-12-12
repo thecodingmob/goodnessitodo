@@ -101,7 +101,7 @@
             "@type": "CreativeWork",
             "name": "Tonia’s Luxe",
             "url": "https://tonialuxe.vercel.app",
-            "description": "A portfolio website for Anthonia, a nail tech who runs Tonia’s Luxe.",
+            "description": "A portfolio website for Anthonia, a nail technician, cluster lash tech and hair stylist who runs Tonia’s Luxe.",
             "creator": {
               "@id": "https://goodnessitodo.vercel.app/#person"
             }
@@ -185,24 +185,14 @@
       <h2 class="p">Projects</h2>
       <div class="projects">
         <article class="card proj">
-          <div class="top" style="background:var(--pink)"><b>B</b><span>Agency site</span></div>
+          <div class="top shot" style="background:var(--pink)"><img src="img/projects/brandme.jpg" alt="Screenshot of the BrandME website" width="720" height="450" loading="lazy"><span>Agency site</span></div>
           <div class="body"><h3>BrandME</h3><p>A website creation agency built for small businesses and brands.</p></div>
-          <div class="foot"><button type="button" class="btn" data-project data-link="https://brandme.com.ng">View project</button></div>
-          <template>
-            <p>A done-for-you web design and development service for small businesses and SMEs. Clients get a professional website delivered in 7 days or less, without having to handle any of the technical work.</p>
-            <p>Each site is fast, mobile-friendly, and built around practical features like WhatsApp-connected quote forms and Meta and TikTok pixel integration.</p>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WhatsApp forms</li><li>Meta Pixel</li><li>TikTok Pixel</li></ul>
-          </template>
+          <div class="foot"><button type="button" class="btn" data-project="brandme">View project</button></div>
         </article>
         <article class="card proj">
-          <div class="top" style="background:var(--yellow)"><b>T</b><span>Nail tech portfolio</span></div>
-          <div class="body"><h3>Tonia’s Luxe</h3><p>A portfolio website for a nail tech.</p></div>
-          <div class="foot"><button type="button" class="btn" data-project data-link="https://tonialuxe.vercel.app">View project</button></div>
-          <template>
-            <p>A portfolio website for Anthonia, the nail tech who runs Tonia’s Luxe.</p>
-            <p>Built with HTML, CSS and JavaScript. Finished.</p>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          </template>
+          <div class="top shot" style="background:var(--yellow)"><img src="img/projects/tonias-luxe.jpg" alt="Screenshot of the Tonia’s Luxe website" width="720" height="450" loading="lazy"><span>Beauty portfolio</span></div>
+          <div class="body"><h3>Tonia’s Luxe</h3><p>A portfolio website for a nail tech, lash tech and hair stylist.</p></div>
+          <div class="foot"><button type="button" class="btn" data-project="tonias">View project</button></div>
         </article>
       </div>
       <div class="more"><a class="btn alt" href="https://github.com/thecodingmob" target="_blank" rel="noopener noreferrer">View all projects</a></div>
@@ -270,6 +260,7 @@
       <button class="m-close" type="button" id="m-close" aria-label="Close project details">&times;</button>
     </div>
     <div class="m-body">
+      <img id="m-img" class="m-img" alt="" style="display:none">
       <h3 id="m-title"></h3>
       <div id="m-text"></div>
       <ul class="m-list" id="m-list"></ul>
