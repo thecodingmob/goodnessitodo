@@ -19,7 +19,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://goodnessitodo.vercel.app"
+BASE = "https://goodness.cv"
 TODAY = datetime.date.today().isoformat()
 
 

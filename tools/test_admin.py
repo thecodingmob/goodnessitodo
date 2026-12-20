@@ -107,6 +107,8 @@ class ConfigAndSessionTests(unittest.TestCase):
         self.assertIsNone(admin.verify_session(token, "t" * 40, now=1001))
 
     def test_origin_allowlist(self):
+        self.assertTrue(admin.origin_allowed("https://goodness.cv", {}))
+        self.assertTrue(admin.origin_allowed("https://www.goodness.cv", {}))
         self.assertTrue(admin.origin_allowed("https://goodnessitodo.vercel.app", {}))
         self.assertTrue(admin.origin_allowed(
             "https://goodnessitodo-git-admin-team.vercel.app", {}))
