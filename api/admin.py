@@ -33,8 +33,13 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
-BASE_URL = "https://goodnessitodo.vercel.app"
+BASE_URL = "https://goodness.cv"
 PRODUCTION_ORIGIN = BASE_URL
+PRODUCTION_ORIGINS = (
+    BASE_URL,
+    "https://www.goodness.cv",
+    "https://goodnessitodo.vercel.app",
+)
 SESSION_COOKIE = "portfolio_admin"
 SESSION_SECONDS = 12 * 60 * 60
 MAX_IMAGE_BYTES = 1_500_000
@@ -143,7 +148,7 @@ def origin_allowed(origin, env=None):
         return False
     env = os.environ if env is None else env
     extra = [o.strip() for o in env.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
-    if origin == PRODUCTION_ORIGIN or origin in extra:
+    if origin in PRODUCTION_ORIGINS or origin in extra:
         return True
     parsed = urllib.parse.urlparse(origin)
     host = parsed.hostname or ""

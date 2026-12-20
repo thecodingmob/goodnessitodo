@@ -94,7 +94,7 @@ for rel, page in pages.items():
             continue
         parsed = urlparse(value)
         if parsed.scheme in ("http", "https"):
-            if parsed.netloc != "goodnessitodo.vercel.app":
+            if parsed.netloc != "goodness.cv":
                 continue  # external link, not checked here
             target = parsed.path.lstrip("/") or "index.html"
         elif value.startswith("/"):
