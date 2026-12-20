@@ -44,14 +44,19 @@ TIMELINES = {
 # Browsers send an Origin header on POST. Allow the production site, this
 # project's Vercel preview deployments, and local development. Extra origins
 # can be added with the ALLOWED_ORIGINS env var (comma-separated).
-PRODUCTION_ORIGIN = "https://goodnessitodo.vercel.app"
+PRODUCTION_ORIGIN = "https://goodness.cv"
+PRODUCTION_ORIGINS = (
+    PRODUCTION_ORIGIN,
+    "https://www.goodness.cv",
+    "https://goodnessitodo.vercel.app",
+)
 
 
 def origin_allowed(origin):
     if not origin:
         return True  # non-browser clients send no Origin; other checks still apply
     extra = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
-    if origin == PRODUCTION_ORIGIN or origin in extra:
+    if origin in PRODUCTION_ORIGINS or origin in extra:
         return True
     parsed = urlparse(origin)
     host = parsed.hostname or ""
