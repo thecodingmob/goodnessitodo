@@ -1,7 +1,7 @@
 # Goodness Itodo — portfolio
 
 Static HTML, CSS and JavaScript, plus Python serverless functions for the
-contact form and a private admin page. Live at https://goodnessitodo.vercel.app
+contact form and a private admin page. Live at https://goodness.cv
 
 ## Structure
 
@@ -95,7 +95,7 @@ legal advice; it is a risk to remove deliberately.
 
 ## Admin page (`/admin`)
 
-Log in at https://goodnessitodo.vercel.app/admin to add a project or a blog
+Log in at https://goodness.cv/admin to add a project or a blog
 post from your phone. Publishing commits the change to GitHub through
 `api/admin.py` (the token stays on the server), and Vercel redeploys the site
 automatically — give it about a minute, then refresh.

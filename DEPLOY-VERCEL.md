@@ -60,7 +60,7 @@ Do this once, after the admin code is merged and deployed:
        GITHUB_OWNER / GITHUB_REPO / GITHUB_BRANCH
        (defaults: thecodingmob / goodnessitodo / main)
 3. Redeploy (Deployments > latest > Redeploy) so the variables take effect.
-4. Visit https://goodnessitodo.vercel.app/admin and log in. Add a test
+4. Visit https://goodness.cv/admin and log in. Add a test
    project or post, wait about a minute for Vercel to redeploy, and check it
    appears on the site. The admin shows a link to the GitHub commit it made.
 
